@@ -2,7 +2,6 @@
 // extension's Voice card. Everything is simulated; no microphone is used.
 (() => {
   // ---------- board ----------
-  const GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
   // Italian Game after 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O
   const FEN = "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1";
   const HIGHLIGHT = ["g1", "f1"];
@@ -13,7 +12,7 @@
       const n = /\d/.test(ch) ? +ch : 1;
       for (let i = 0; i < n; i++, c++) {
         const sq = "abcdefgh"[c] + (8 - r);
-        const piece = /\d/.test(ch) ? "" : `<span class="${ch === ch.toUpperCase() ? "w" : "b"}">${GLYPH[ch.toLowerCase()]}︎</span>`;
+        const piece = /\d/.test(ch) ? "" : `<img src="assets/pieces/${ch === ch.toUpperCase() ? "w" : "b"}${ch.toUpperCase()}.svg" alt="" draggable="false">`;
         cells.push(`<div class="${(r + c) % 2 ? "d" : "l"}${HIGHLIGHT.includes(sq) ? " hi" : ""}">${piece}</div>`);
       }
     }

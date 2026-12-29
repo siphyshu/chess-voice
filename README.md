@@ -97,4 +97,4 @@ Chess Voice is an independent project and is not affiliated with lichess.org or 
 
 ## License
 
-[MIT](LICENSE). Bundles [PeerJS](https://github.com/peers/peerjs) (MIT, see `vendor/peerjs.LICENSE`).
+[MIT](LICENSE). Bundles [PeerJS](https://github.com/peers/peerjs) (MIT, see `vendor/peerjs.LICENSE`). The site uses the "Staunty" chess pieces by sadsnake1 ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), see `site/assets/pieces/LICENSE`).

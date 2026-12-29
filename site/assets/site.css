@@ -99,13 +99,11 @@ section { padding-inline: var(--gutter); }
   border-radius: 8px; overflow: hidden;
   box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3);
 }
-.board > div { aspect-ratio: 1; display: grid; place-items: center; line-height: 1; font-size: 9.6cqw;
-               font-family: "Noto Sans Symbols 2", "Apple Symbols", "Segoe UI Symbol", serif; user-select: none; }
+.board > div { aspect-ratio: 1; display: grid; place-items: center; user-select: none; }
+.board img { width: 100%; height: 100%; display: block; }
 .board .l { background: #e9ecd8; }
 .board .d { background: #7f9f68; }
 .board .hi { box-shadow: inset 0 0 0 999px rgba(255, 214, 92, .42); }
-.board .w { color: #fbfbf6; -webkit-text-stroke: .5cqw #2a2a26; paint-order: stroke fill; }
-.board .b { color: #24231f; }
 .demo-widget { position: absolute; right: -28px; bottom: 0; }
 @media (max-width: 920px) { .demo-widget { right: 50%; transform: translateX(50%); } }
 .hint {
