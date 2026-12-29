@@ -327,7 +327,7 @@ section { padding-inline: var(--gutter); }
 .p2p-name { font: 600 18px var(--body); fill: var(--ink); }
 .p2p-line { stroke: var(--leaf); stroke-width: 8; stroke-linecap: round; }
 .p2p-arrow { fill: none; stroke: var(--leaf); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.p2p-lock-bg { fill: #2a3a25; }
+.p2p-lock-bg { fill: #2a3a25; stroke: var(--leaf); stroke-width: 3; } /* round badge sitting on the line */
 .p2p-shackle { fill: none; stroke: var(--leaf); stroke-width: 2.5; }
 .p2p-lock { fill: var(--leaf); }
 .p2p-cap { font: 500 17px var(--body); fill: var(--muted); }
