@@ -36,6 +36,7 @@
 
 <main>
   <section class="hero">
+    <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
     <div class="hero-copy">
       <p class="eyebrow">Free Chrome extension · lichess.org &amp; chess.com</p>
       <h1>Talk to your opponent <em>while you play.</em></h1>
@@ -44,11 +45,11 @@
         <a class="btn primary get" href="https://chromewebstore.google.com/detail/chess-voice/jnidnodiapcflodgkdbjaipldjjadnga">Add to Chrome</a>
         <a class="btn ghost" href="#how">How it works</a>
       </div>
-      <p class="fine">Free on the Chrome Web Store. Works in Chrome, Edge, Brave and Arc.</p>
     </div>
 
     <div class="demo" id="demo">
-      <div class="board" id="board" aria-label="Chessboard showing an Italian Game position"></div>
+      <div class="board" id="board" role="img" aria-label="Chessboard showing an Italian Game being played"></div>
+      <div class="bubbles" id="bubbles" aria-hidden="true"></div>
       <div class="demo-widget">
         <span class="hint" id="hint">Try it</span>
         <div class="w-card" id="w">
@@ -92,56 +93,158 @@
     </div>
   </section>
 
-  <section class="how" id="how">
-    <h2>Set up in under a minute</h2>
-    <ol class="steps">
-      <li>
+  <section class="story" id="how">
+    <h2 class="reveal">Set up in under a minute</h2>
+
+    <ol class="walk">
+      <li class="walk-card reveal">
+        <div class="walk-art s-stage" data-step="1" aria-hidden="true">
+          <div class="static-board" data-board="w"></div>
+          <span class="s-toast">✓ Chess Voice added to Chrome</span>
+          <div data-card></div>
+        </div>
         <span class="step-n">1</span>
         <h3>Install the extension</h3>
-        <p>Add Chess Voice to your browser. It only runs on lichess.org and chess.com.</p>
+        <p>A small Voice card shows up on your games on lichess.org and chess.com, and nowhere else.</p>
       </li>
-      <li>
+      <li class="walk-card reveal" style="--i:1">
+        <div class="walk-art s-stage" data-step="2" aria-hidden="true">
+          <div class="static-board" data-board="w"></div>
+          <div data-card></div>
+        </div>
         <span class="step-n">2</span>
-        <h3>Open a game and click Join</h3>
-        <p>A Voice card appears in the corner of your game. Your opponent clicks Join too.</p>
+        <h3>Click Join</h3>
+        <p>The card holds a seat for this game and waits for your opponent. No links, no room codes.</p>
       </li>
-      <li>
+      <li class="walk-card reveal" style="--i:2">
+        <div class="walk-art s-stage" data-step="3" aria-hidden="true">
+          <div class="static-board" data-board="w"></div>
+          <div data-card></div>
+        </div>
         <span class="step-n">3</span>
         <h3>Talk</h3>
-        <p>You're connected. Mute, deafen or tuck the card away whenever you like.</p>
+        <p>Your opponent clicks Join too and you're connected. Mute, deafen or tuck the card away anytime.</p>
       </li>
     </ol>
+
+    <template id="stepCard">
+      <div class="w-card s-card">
+        <div class="w-head"><span class="w-dot"></span><span class="w-title">Voice</span><span class="w-chev">▼</span></div>
+        <div class="w-body">
+          <div class="w-stack s-idle">
+            <span class="w-btn primary">Join voice for this game</span>
+            <div class="w-row"><span class="w-input">or name a room…</span><span class="w-btn w-fixed">Join</span></div>
+          </div>
+          <div class="w-stack loose s-active">
+            <div class="w-peer">
+              <div class="w-av"><span class="s-wait">…</span><span class="s-on">k</span></div>
+              <div class="w-peer-text">
+                <div class="w-name"><span class="s-wait">Waiting for knight_owl</span><span class="s-on">knight_owl</span></div>
+                <div class="w-status"><span class="s-wait">Lichess · #Xq7Lm2Pa</span><span class="s-on">Connected</span></div>
+              </div>
+            </div>
+            <div class="w-meter-row"><span>Your mic</span><div class="w-meter"><i></i><i></i><i></i><i></i><i></i></div><span class="w-meter-label"></span></div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </section>
+
+  <section class="duo-sec">
+    <div class="duo-copy reveal">
+      <h2>It takes two.</h2>
+      <p>Your opponent needs Chess Voice too. When you both click Join on the same game, you're talking, whichever side of the board you're on.</p>
+    </div>
+    <div class="duo" aria-hidden="true">
+      <div class="win-frame reveal">
+        <div class="win-bar"><i></i><i></i><i></i><span>You · playing white</span></div>
+        <div class="win-body"><div class="static-board" data-board="w"></div><span class="duo-pill"><b></b>knight_owl</span></div>
+      </div>
+      <div class="duo-link reveal" style="--i:1">
+        <svg viewBox="0 0 80 32"><path d="M4 16C22 2 58 30 76 16"/></svg>
+        <span>voice</span>
+      </div>
+      <div class="win-frame reveal" style="--i:2">
+        <div class="win-bar"><i></i><i></i><i></i><span>knight_owl · playing black</span></div>
+        <div class="win-body"><div class="static-board" data-board="b"></div><span class="duo-pill late"><b></b>you</span></div>
+      </div>
+    </div>
+    <div class="share reveal" id="share">
+      <div class="share-copy">
+        <h3>Send it to your opponent</h3>
+        <p>This goes straight to the Chrome Web Store, so it takes them about 30 seconds to install.</p>
+      </div>
+      <div class="share-row">
+        <span class="share-field" id="shareUrl">chromewebstore.google.com/detail/chess-voice</span>
+        <button class="btn primary" id="copyLink" type="button">Copy link</button>
+      </div>
+      <div class="share-alt">
+        <button class="chip-btn" id="copyMsg" type="button">Copy a chat message</button>
+        <a class="chip-btn" id="shareX" href="#" target="_blank" rel="noopener">Post on X</a>
+      </div>
+      <span class="sr-only" id="shareStatus" role="status"></span>
+    </div>
+  </section>
+
+  <section class="uses">
+    <h2 class="reveal">Who it's for</h2>
+    <div class="use-grid">
+      <article class="use reveal">
+        <div class="use-pcs"><img src="assets/pieces/wK.svg" alt=""><img src="assets/pieces/wP.svg" alt=""></div>
+        <h3>Coaches and students</h3>
+        <p>Talk through ideas while your student plays, then go over the game together.</p>
+        <q>Before you move, what's he threatening?</q>
+      </article>
+      <article class="use reveal" style="--i:1">
+        <div class="use-pcs"><img src="assets/pieces/wN.svg" alt=""><img src="assets/pieces/bN.svg" alt=""></div>
+        <h3>Friends</h3>
+        <p>Banter, groan and gloat like you're sitting at the same table.</p>
+        <q>You did NOT see that fork.</q>
+      </article>
+      <article class="use reveal" style="--i:2">
+        <div class="use-pcs"><img src="assets/pieces/wQ.svg" alt=""><img src="assets/pieces/bK.svg" alt=""></div>
+        <h3>Post-game reviews</h3>
+        <p>The call survives rematches and new games, so you can stay on and analyse.</p>
+        <q>Go back to move 14.</q>
+      </article>
+      <article class="use reveal" style="--i:3">
+        <div class="use-pcs"><img src="assets/pieces/bB.svg" alt=""><img src="assets/pieces/wB.svg" alt=""></div>
+        <h3>Family far away</h3>
+        <p>A weekly game with a grandparent or a cousin on the other side of the world.</p>
+        <q>Same time next Sunday?</q>
+      </article>
+    </div>
   </section>
 
   <section class="features">
-    <h2>Everything a game needs. Nothing it doesn't.</h2>
+    <h2 class="reveal">Everything a game needs. Nothing it doesn't.</h2>
     <div class="feature-grid">
-      <article class="feature">
+      <article class="feature reveal" style="--i:0">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9.5" class="ring"/></svg>
         <h3>See who's talking</h3>
         <p>A green ring lights up when your opponent speaks, and a meter shows your own mic is working.</p>
       </article>
-      <article class="feature">
+      <article class="feature reveal" style="--i:1">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path d="M3 3l18 18"/></svg>
         <h3>Mute within reach</h3>
         <p>Mute and deafen buttons, a volume slider, and a mute button that stays visible when the card is collapsed.</p>
       </article>
-      <article class="feature">
+      <article class="feature reveal" style="--i:2">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
         <h3>Survives rematches</h3>
         <p>Start a new game and keep talking. The call isn't tied to the page you're on.</p>
       </article>
-      <article class="feature">
+      <article class="feature reveal" style="--i:0">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="17" r="3"/></svg>
         <h3>Private rooms</h3>
         <p>Name any room and have a friend type the same name. Handy for going over a game together.</p>
       </article>
-      <article class="feature">
+      <article class="feature reveal" style="--i:1">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
         <h3>Knows who you're with</h3>
         <p>Shows your opponent's name, and a muted icon when they've muted themselves.</p>
       </article>
-      <article class="feature">
+      <article class="feature reveal" style="--i:2">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="8" cy="12" r="1.5"/></svg>
         <h3>Stays out of the way</h3>
         <p>Collapse the card into a small pill and drag it anywhere on the page.</p>
@@ -150,7 +253,7 @@
   </section>
 
   <section class="privacy" id="privacy">
-    <div class="privacy-copy">
+    <div class="privacy-copy reveal">
       <h2>Private by design.</h2>
       <p>Your voice goes between you and your opponent, encrypted the whole way. If a network blocks a direct connection, an encrypted relay passes it along without being able to listen.</p>
       <ul class="checks">
@@ -160,7 +263,7 @@
       </ul>
       <a class="text-link" href="privacy.html">Read the privacy policy →</a>
     </div>
-    <svg class="p2p" viewBox="0 0 600 260" role="img" aria-label="Two players connected directly by an encrypted voice link">
+    <svg class="p2p reveal" style="--i:1" viewBox="0 0 600 260" role="img" aria-label="Two players connected directly by an encrypted voice link">
       <g transform="translate(90 130)">
         <rect x="-78" y="-78" width="156" height="156" rx="28" class="p2p-box"/>
         <circle cx="0" cy="-16" r="26" class="p2p-av"/><text x="0" y="-7" text-anchor="middle" class="p2p-letter">Y</text>
@@ -180,8 +283,8 @@
   </section>
 
   <section class="faq">
-    <h2>Questions</h2>
-    <div class="faq-list">
+    <h2 class="reveal">Questions</h2>
+    <div class="faq-list reveal" style="--i:1">
       <details>
         <summary>Does my opponent need it too?</summary>
         <p>Yes. Both players need Chess Voice installed. Whoever clicks Join second connects to whoever joined first.</p>
@@ -209,7 +312,7 @@
     </div>
   </section>
 
-  <section class="closer">
+  <section class="closer reveal">
     <img src="assets/icon-128.png" alt="" width="72" height="72">
     <h2>Your next game, with voice.</h2>
     <a class="btn primary get" href="https://chromewebstore.google.com/detail/chess-voice/jnidnodiapcflodgkdbjaipldjjadnga">Add to Chrome</a>
@@ -229,5 +332,6 @@
 </footer>
 
 <script src="assets/demo.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
